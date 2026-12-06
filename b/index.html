@@ -53,6 +53,7 @@ if (!key) {
   // 구글 화면을 이 입구 안에 넣어 보여 준다(휴대폰 크롬에 구글 계정이 여러 개여도 열리게 — 요청 접수함과 같은 방식)
   var f = document.createElement('iframe');
   f.src = url;
+  f.setAttribute('credentialless', '');   // 휴대폰 크롬의 구글 로그인(계정 여러 개)을 안 싣고 열기 — 열쇠로만 열림
   f.allow = 'clipboard-write';
   f.title = '대표직보비서';
   document.body.appendChild(f);
