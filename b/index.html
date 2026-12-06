@@ -30,6 +30,7 @@ html,body{margin:0;height:100%;background:#182034}
 // 대표직보비서 휴대폰판 입구 (2026-12-06)
 // 열쇠는 처음 한 번 '…/b/#k=열쇠' 링크로 열 때 이 휴대폰 저장 공간에만 담고, 주소에서는 바로 지운다.
 // 홈페이지 파일에는 열쇠가 없다. 열쇠가 없으면 아무것도 열지 않는다.
+window.addEventListener('hashchange', function(){ location.reload(); });  // 열쇠 링크를 같은 탭에 붙여 넣어도 다시 읽기
 var APP = "https://script.google.com/macros/s/AKfycbzJ_z0K4UuQU_-FABVjjr8P2pg9GYABfxAqpGqEG2D83x4S2CXdmj8Cyy3ZVXNzLOglPg/exec";
 var key = '', adding = false;
 var h = location.hash.replace(/^#/, '');
