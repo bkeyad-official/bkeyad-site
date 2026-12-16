@@ -184,6 +184,10 @@ form input:focus,form select:focus,form textarea:focus{outline:0;border-bottom-c
 footer{margin-top:clamp(80px,10vw,150px);border-top:1px solid rgba(185,196,211,.2);padding:34px 0 44px;font-size:13.5px;line-height:1.9;color:#93a1b8}
 footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 footer .wm{font-size:30px;color:var(--silver)}
+footer .finfo{display:flex;align-items:flex-start;gap:16px}
+.nbi{display:inline-flex;flex:none;border:0!important;line-height:0}.nbi img{display:block;border-radius:22%}
+footer .nbi{margin-top:5px}
+.contact dd.nb{display:flex;align-items:center;gap:10px}
 
 /* 휴대폰 아래 띠 */
 .mcall{display:none}
@@ -341,7 +345,7 @@ footer .wm{font-size:30px;color:var(--silver)}
   <dl>
    <dt>이메일</dt><dd><a href="mailto:bkeyad@naver.com">bkeyad@naver.com</a></dd>
    <dt>팩스</dt><dd>0508-920-8699</dd>
-   <dt>블로그</dt><dd><a href="https://blog.naver.com/bkeyad" target="_blank" rel="noopener">blog.naver.com/bkeyad</a></dd>
+   <dt>블로그</dt><dd class="nb"><a class="nbi" href="https://blog.naver.com/bkey-company" target="_blank" rel="noopener" aria-label="비결컴퍼니 네이버 블로그 (새 창)"><img src="media/naver-blog.png" width="26" height="26" alt="네이버 블로그"></a><a href="https://blog.naver.com/bkey-company" target="_blank" rel="noopener">blog.naver.com/bkey-company</a></dd>
    <dt>유튜브</dt><dd><a href="https://www.youtube.com/@비결컴퍼니" target="_blank" rel="noopener">@비결컴퍼니</a></dd>
   </dl>
  </div>
@@ -355,7 +359,7 @@ footer .wm{font-size:30px;color:var(--silver)}
   <p class="fnote" id="fnote" role="status"></p>
  </form>
 </div>
-<footer><div class="wrap"><div>비결컴퍼니 | 대표 홍서준 | 사업자등록번호 883-45-00444<br>TEL 010-3741-8699 | FAX 0508-920-8699 | bkeyad@naver.com<br>© B:KEY Company. All rights reserved.</div>
+<footer><div class="wrap"><div class="finfo"><a class="nbi" href="https://blog.naver.com/bkey-company" target="_blank" rel="noopener" aria-label="비결컴퍼니 네이버 블로그 (새 창)"><img src="media/naver-blog.png" width="30" height="30" alt="네이버 블로그"></a><div>비결컴퍼니 | 대표 홍서준 | 사업자등록번호 883-45-00444<br>TEL 010-3741-8699 | FAX 0508-920-8699 | bkeyad@naver.com<br>© B:KEY Company. All rights reserved.</div></div>
 <span class="wm">B<svg viewBox="0 0 20 40" aria-hidden="true"><use href="#colon"/></svg>KEY</span></div></footer>
 </section>
 
