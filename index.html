@@ -154,6 +154,28 @@ section[id]{scroll-margin-top:72px}
 .cm.more h3{margin-top:0}
 .cm.more a{font-weight:700;border-bottom:1px solid currentColor;align-self:flex-start;margin-top:28px}
 
+/* B:KEY STAGE — 공연사업부 (파트너 극단 · 공연 기획) */
+a.yh[hidden]{display:none!important}
+.stg{padding:clamp(88px,11vw,170px) 0;background:var(--fog)}
+.stg .tag{font-family:var(--latin);font-style:italic;font-size:clamp(18px,1.6vw,24px);color:var(--steel);letter-spacing:.02em}
+.ptr{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);margin-top:6px}
+.ptr .pl{padding:clamp(26px,3.4vw,52px)}
+.ptr .pl small{display:block;font-size:12px;letter-spacing:.26em;color:var(--steel);font-weight:700}
+.ptr .pl img.lg{width:min(320px,80%);margin-top:16px}
+.ptr .pl p{margin-top:14px;color:#33445e;max-width:520px}
+.ptr .pl a{display:inline-block;margin-top:22px;font-weight:700;border-bottom:1px solid currentColor}
+.ptr .faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#140B0D}
+.ptr .faces img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.9)}
+.ptr .faces figure{position:relative;margin:0}
+.ptr .faces figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(0deg,rgba(6,20,41,.6),rgba(6,20,41,0))}
+.ptr .faces figcaption{z-index:1;position:absolute;left:8px;bottom:6px;font-size:12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.plan{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:clamp(40px,5vw,70px);border-top:1px solid var(--line)}
+.plan li{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px}
+.plan li b{font-family:var(--latin);font-size:22px;color:var(--steel);font-weight:500}
+.plan li h3{font-size:clamp(21px,1.8vw,27px);line-height:1.35}
+.plan li p{grid-column:2;color:#33445e;font-size:15.5px}
+@media (min-width:900px){.ptr{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.ptr .faces{align-self:stretch}.ptr .faces img{height:100%}.plan{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);border-top:0}.plan li{border-top:2px solid var(--navy);border-bottom:0}}
+
 /* 진행 방식 */
 .proc{padding:clamp(80px,10vw,160px) 0;background:var(--navy);color:#fff}
 .proc .sh p{color:#c3ccda}
@@ -239,7 +261,7 @@ footer .nbi{margin-top:5px}
 
 <div class="bar" id="bar">
  <a class="wm" href="#top" aria-label="비결컴퍼니 B:KEY 처음으로">B<svg viewBox="0 0 20 40"><use href="#colon"/></svg>KEY</a>
- <ul><li><a href="#svc">하는 일</a></li><li><a href="#work">진행 사례</a></li><li><a href="#cast">출연진</a></li><li><a href="#process">진행 방식</a></li></ul>
+ <ul><li><a href="#svc">하는 일</a></li><li><a href="#work">진행 사례</a></li><li><a href="#cast">출연진</a></li><li><a href="#stage">공연</a></li><li><a href="#process">진행 방식</a></li></ul>
  <a class="t" href="tel:01037418699">010-3741-8699</a><a class="ask" href="#contact">상담 문의</a>
 </div>
 
@@ -250,7 +272,7 @@ footer .nbi{margin-top:5px}
  <svg class="mark" aria-hidden="true"><use href="#sym"/></svg>
  <nav class="nav" aria-label="주 메뉴">
   <a class="wm" href="#top" aria-label="비결컴퍼니 B:KEY">B<svg viewBox="0 0 20 40"><use href="#colon"/></svg>KEY<small>비결컴퍼니</small></a>
-  <ul><li><a href="#svc">하는 일</a></li><li><a href="#work">진행 사례</a></li><li><a href="#cast">출연진</a></li><li><a href="#process">진행 방식</a></li></ul>
+  <ul><li><a href="#svc">하는 일</a></li><li><a href="#work">진행 사례</a></li><li><a href="#cast">출연진</a></li><li><a href="#stage">공연</a></li><li><a href="#process">진행 방식</a></li></ul>
   <a class="ask" href="#contact">상담 문의</a>
  </nav>
  <div class="hin">
@@ -321,7 +343,7 @@ footer .nbi{margin-top:5px}
 </div></section>
 
 <section class="cast" id="cast">
- <div class="wrap"><header class="sh"><h2>함께하는 출연진</h2><p>개그맨, 배우, 가수. 촬영장과 행사 무대에 직접 섭니다.</p></header></div>
+ <div class="wrap"><header class="sh"><h2>함께하는 출연진</h2><p>개그맨, 배우, 가수. 촬영장과 행사 무대에 직접 섭니다. 공연 무대는 파트너 극단과 함께 엽니다.</p></header></div>
  <div class="roster" tabindex="0" aria-label="출연진 목록">
   <!-- 출연진 추가: 아래 article 한 덩어리를 복사해 이름, 소개, 파일 이름(cast-03, cast-04 …)만 바꾸면 됩니다. 사진은 media 폴더에 세로 사진으로 올립니다. -->
   <!-- 박근백 카드: 누르면 열리는 전체 영상 주소는 아래 data-full-url 한 곳만 바꾸면 됩니다(나중에 유튜브 주소로). 영상·사진은 media/geunbaek_preview.mp4, media/geunbaek_poster.jpg — 파일이 없으면 그림이 그대로 보입니다. -->
@@ -330,6 +352,31 @@ footer .nbi{margin-top:5px}
   <article class="cm more"><h3>이 밖의 출연진은 상담 때 안내드립니다.</h3><p>촬영 날짜와 행사 성격을 알려 주시면 맞는 분을 찾아 드립니다.</p><a href="#contact">섭외 문의하기</a></article>
  </div>
 </section>
+
+<!-- B:KEY STAGE: 극단 여흥 홈페이지 주소가 정해지면 아래 data-url 한 곳만 넣으면 단추가 나타납니다 -->
+<section class="stg" id="stage"><div class="wrap">
+ <header class="sh"><div><p class="tag">B:KEY STAGE</p><h2>공연사업부</h2></div><p>축제와 행사에 올릴 공연을 기획하고, 창작 공연을 만들어 알립니다. 무대에 설 배우와 극단까지 비결이 함께 찾고 엮습니다.</p></header>
+ <div class="ptr">
+  <div class="pl"><small>PARTNER THEATER · 파트너 극단</small>
+   <img class="lg" src="media/yeoheung/logo-yeoheung.svg" alt="극단 여흥">
+   <p>연극·뮤지컬·음악극·마당극 무대를 거쳐 온 배우들의 극단. 축제 마당극, 찾아가는 학교 공연, 지역 이야기 창작극을 올립니다. 공연 기획·홍보·섭외는 공식 파트너 비결컴퍼니가 맡습니다.</p>
+   <a class="yh" href="#" data-url="" target="_blank" rel="noopener" hidden>극단 여흥 홈페이지 보기</a>
+  </div>
+  <div class="faces" aria-label="극단 여흥 배우">
+   <figure><img src="media/yeoheung/seoyun-1.jpg" alt="배우 서윤"><figcaption>서윤</figcaption></figure>
+   <figure><img src="media/yeoheung/parkeunseo-1.jpg" alt="배우 박은서"><figcaption>박은서</figcaption></figure>
+   <figure><img src="media/yeoheung/jungjuwon-1.jpg" alt="배우 정주원"><figcaption>정주원</figcaption></figure>
+   <figure><img src="media/yeoheung/kangnari-1.jpg" alt="배우 강나리"><figcaption>강나리</figcaption></figure>
+   <figure><img src="media/yeoheung/leehyunjin-1.jpg" alt="배우 이현진"><figcaption>이현진</figcaption></figure>
+   <figure><img src="media/yeoheung/limsuyeon-1.jpg" alt="배우 임수연(임수안)"><figcaption>임수연(임수안)</figcaption></figure>
+  </div>
+ </div>
+ <ul class="plan">
+  <li><b>01</b><h3>축제 공연 기획</h3><p>축제의 성격과 관객에 맞춰 마당극·거리 공연·무대 공연을 짜고, 출연진과 무대 운영까지 맡습니다.</p></li>
+  <li><b>02</b><h3>지자체 초청 공연</h3><p>지역 행사와 기념식, 찾아가는 학교 공연을 제안하고 섭외부터 진행까지 한 창구로 처리합니다.</p></li>
+  <li><b>03</b><h3>창작 공연 제작·홍보</h3><p>지역의 이야기를 담은 창작 공연을 만들고, 영상·SNS·보도까지 이어서 알립니다.</p></li>
+ </ul>
+</div></section>
 
 <section class="proc" id="process"><div class="wrap">
  <header class="sh"><h2>진행 방식</h2><p>처음 미팅부터 매달 받아 보시는 리포트까지, 무엇을 왜 하는지 숫자와 함께 설명드립니다.</p></header>
@@ -455,4 +502,5 @@ window.addEventListener('scroll',req,{passive:true});window.addEventListener('re
  })})();
 })();
 </script>
+<script>document.querySelectorAll('a.yh').forEach(a=>{if(a.dataset.url){a.href=a.dataset.url;a.hidden=false}})</script>
 </body></html>
