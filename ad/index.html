@@ -182,7 +182,8 @@ function show(d){
  if(d.talk){var mx=Math.max.apply(0,Object.keys(d.talk).map(function(c){return Math.max(d.talk[c].f,d.talk[c].c,d.talk[c].r)}))||1;
   $('talk').innerHTML=Object.keys(d.talk).map(function(c){var t=d.talk[c];return '<div class="col"><h3><span class="tag t-'+c+'">'+c+'</span></h3>'+[['이웃 계정 팔로우',t.f],['이웃 글에 댓글',t.c],['손님 댓글에 답글',t.r]].map(function(x){return '<div class="bar">'+x[0]+'<span>'+N(x[1])+'</span><u><i style="width:'+Math.max(3,x[1]/mx*100)+'%;background:'+C[c]+'"></i></u></div>'}).join('')+'</div>'}).join('')}else $('talkC').hidden=true;
  // 채널 탭
- var BD=[['당근 소식·스토리',dg.posts.length+dg.story.length],['인스타그램',ig.length],['쓰레드',th.length],['공식 블로그',bl.official.length],['인플루언서·C랭크 최적화 블로그',bl.partner.length],['네이버 클립',bl.video.filter(function(x){return x.k=='네이버 클립'}).length],['유튜브 쇼츠',bl.video.filter(function(x){return x.k=='유튜브 쇼츠'}).length]].concat((d.on2||[]).map(function(n){return [n,-1]})).concat((d.off||[]).map(function(n){return [n,0]}));
+ var EXP=bl.partner.filter(function(x){return x.k=='체험단'}),INF=bl.partner.filter(function(x){return x.k!='체험단'});
+ var BD=[['당근 소식·스토리',dg.posts.length+dg.story.length],['인스타그램',ig.length],['쓰레드',th.length],['공식 블로그',bl.official.length],['인플루언서·C랭크 최적화 블로그',INF.length],['체험단 블로그',EXP.length],['네이버 클립',bl.video.filter(function(x){return x.k=='네이버 클립'}).length],['유튜브 쇼츠',bl.video.filter(function(x){return x.k=='유튜브 쇼츠'}).length]];var ON2=d.on2||[];BD=BD.filter(function(x){return x[1]>0||ON2.indexOf(x[0])<0}).concat(ON2.filter(function(n){return !BD.some(function(x){return x[0]==n&&x[1]>0})}).map(function(n){return [n,-1]})).concat((d.off||[]).map(function(n){return [n,0]}));
  $('bd').innerHTML=BD.map(function(x){return x[1]?'<div><b>'+esc(x[0])+'</b><small>진행 중'+(x[1]>0?' · '+x[1]+'건':'')+'</small></div>':'<div class="off"><b>'+esc(x[0])+'</b><small>시작 전<a href="https://bkeyad.co.kr/#contact" style="margin-left:auto">알아보기</a></small></div>'}).join('');
  var T=[['당근',cnt.당근],['인스타',cnt.인스타],['쓰레드',cnt.쓰레드],['블로그',bl.official.length+bl.partner.length],['영상',bl.video.length]];if(d.power)T.push(['파워링크','']);
  $('tabs').innerHTML=T.map(function(t,i){return '<button data-t="'+t[0]+'"'+(i?'':' class="on"')+'>'+t[0]+'<b>'+t[1]+'</b></button>'}).join('');
@@ -198,7 +199,7 @@ function show(d){
    h+='<div class="sec">동네 소식</div>'+rows(dg.posts,function(x){return x.d.slice(11)+' · 조회 '+N(x.v)+(x.l?' · 관심 '+x.l:'')+(x.c?' · 댓글 '+x.c:'')+(x.q?' · 채팅 '+x.q:'')})}
   if(t=='인스타')h=mini([['게시물',ig.length],['좋아요',sum(ig,'l')],['댓글',sum(ig,'c')]])+rows(ig,function(x){return (x.k||'피드')+(x.l!=null?' · 좋아요 '+x.l+' · 댓글 '+(x.c||0):' · 집계 준비 중')});
   if(t=='쓰레드')h=mini([['게시물',th.length],['조회',sum(th,'v')],['좋아요·댓글',sum(th,'l')+sum(th,'c')]])+rows(th,function(x){return x.v!=null?'조회 '+N(x.v)+' · 좋아요 '+(x.l||0)+' · 댓글 '+(x.c||0):'집계 준비 중'});
-  if(t=='블로그')h='<div class="sec" style="margin-top:0">매장 공식 블로그</div>'+rows(bl.official,function(x){return x.k||'공식 블로그'})+'<div class="sec">체험단·인플루언서</div>'+rows(bl.partner,function(x){return x.k||'블로그 후기'});
+  if(t=='블로그')h='<div class="sec" style="margin-top:0">매장 공식 블로그</div>'+rows(bl.official,function(x){return x.k||'공식 블로그'})+'<div class="sec">인플루언서·C랭크 최적화 블로그</div>'+rows(INF,function(x){return x.k||'블로그 후기'})+'<div class="sec">체험단 블로그</div>'+(EXP.length?rows(EXP,function(x){return '체험단 후기'}):'<p class="cap" style="margin:6px 0 0">체험단 후기가 올라오면 여기에 모아 드려요.</p>');
   if(t=='영상')h=rows(bl.video,function(x){return (x.k||'영상')+(x.v!=null?' · 조회 '+Number(x.v).toLocaleString():'')});
   $('panel').innerHTML=h}
  panel('당근');
