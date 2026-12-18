@@ -149,7 +149,7 @@ function show(d){
  $('store').textContent=d.store;if(d.ended){$('again').hidden=false;$('note').textContent='광고 진행 기간의 기록이에요 ('+md(d.ended)+' 종료)'}$('per').textContent=md(d.start)+' ~ '+md(d.ended||d.asof)+' 누적';$('upd').textContent=d.updated.slice(5).replace('-','/');
  var k=d.kpi,ig=d.insta,th=d.threads,bl=d.blog,dg=d.daangn;
  var cnt={당근:dg.posts.length+dg.story.length,인스타:ig.length,쓰레드:th.length,'블로그·영상':bl.official.length+bl.partner.length+bl.video.length};
- $('kpis').innerHTML=[['올린 콘텐츠',k.posts,'건','글·사진·영상 모두'],['누적 조회',k.views,'회','당근·쓰레드 기준'],['받은 반응',k.react,'개','좋아요·관심·댓글'],['직접 소통',k.talks,'건','이웃 인사·댓글 답글']]
+ $('kpis').innerHTML=[['올린 콘텐츠',k.posts,'건','글·사진·영상 모두'],['누적 조회',k.views,'회',k.vsrc||'당근·쓰레드 기준'],['받은 반응',k.react,'개','좋아요·관심·댓글'],['직접 소통',k.talks,'건','이웃 인사·댓글 답글']]
   .map(function(x){return x[1]==null?'':'<div class="kpi"><small>'+x[0]+'</small><strong>'+N(x[1])+'<em>'+x[2]+'</em></strong><span>'+x[3]+'</span></div>'}).join('');
  $('flow').innerHTML=[['올리고',k.posts,'콘텐츠'],['보이고',k.views,'조회'],['반응하고',k.react,'좋아요·댓글'],['대화하고',k.talks,'소통']].map(function(x){return '<div><i>'+x[0]+'</i><b>'+(x[1]==null?'-':N(x[1]))+'</b><small>'+x[2]+'</small></div>'}).join('');
  if(d.best&&d.best.length){$('best').innerHTML=d.best.map(function(x,i){var m=[];if(x.v!=null)m.push('조회 '+N(x.v));if(x.l!=null)m.push((x.ch=='당근'?'관심 ':'좋아요 ')+N(x.l));if(x.c)m.push('댓글 '+N(x.c));
@@ -173,7 +173,7 @@ function show(d){
   if(t=='인스타')h=mini([['게시물',ig.length],['좋아요',sum(ig,'l')],['댓글',sum(ig,'c')]])+rows(ig,function(x){return (x.k||'피드')+(x.l!=null?' · 좋아요 '+x.l+' · 댓글 '+(x.c||0):' · 집계 준비 중')});
   if(t=='쓰레드')h=mini([['게시물',th.length],['조회',sum(th,'v')],['좋아요·댓글',sum(th,'l')+sum(th,'c')]])+rows(th,function(x){return x.v!=null?'조회 '+N(x.v)+' · 좋아요 '+(x.l||0)+' · 댓글 '+(x.c||0):'집계 준비 중'});
   if(t=='블로그')h='<div class="sec" style="margin-top:0">매장 공식 블로그</div>'+rows(bl.official,function(x){return x.k||'공식 블로그'})+'<div class="sec">체험단·인플루언서</div>'+rows(bl.partner,function(x){return x.k||'블로그 후기'});
-  if(t=='영상')h=rows(bl.video,function(x){return x.k||'영상'});
+  if(t=='영상')h=rows(bl.video,function(x){return (x.k||'영상')+(x.v!=null?' · 조회 '+Number(x.v).toLocaleString():'')});
   $('panel').innerHTML=h}
  panel('당근');
 }
