@@ -13,6 +13,7 @@
 body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+/* 잠금 */
 #lock{min-height:100vh;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
 #lock .box{width:100%;max-width:340px;text-align:center}
 #lock .mk{font-family:Georgia,"Times New Roman",serif;font-size:30px;letter-spacing:.06em}
@@ -24,6 +25,7 @@ a{color:inherit;text-decoration:none}
 #lock input:focus{border-color:var(--silver)}
 #lock button{width:100%;height:50px;margin-top:10px;border:0;border-radius:12px;background:#fff;color:var(--navy);font:700 15.5px Pretendard,sans-serif}
 #lock .err{color:#FFB4A8;font-size:13px;min-height:20px;margin-top:12px}
+/* 머리 */
 header{background:var(--navy);color:#fff;padding:22px 0 64px}
 header .in{max-width:760px;margin:0 auto;padding:0 16px}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--silver)}
@@ -32,6 +34,7 @@ header h1{font-size:23px;line-height:1.3;margin:20px 0 6px;font-weight:700}
 header .per{font-size:13px;color:var(--silver)}
 .note{margin-top:16px;display:inline-flex;gap:8px;align-items:center;background:#132B52;border:1px solid #24406E;border-radius:999px;padding:7px 13px;font-size:12.5px;color:#DCE3EE}
 .note:before{content:"";width:6px;height:6px;border-radius:50%;background:#7FD1A6}
+/* 카드 */
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
 .card h2{font-size:15.5px;margin:0 0 4px;font-weight:700}
 .card .cap{font-size:12.5px;color:var(--sub);margin:0 0 14px}
@@ -41,6 +44,7 @@ header .per{font-size:13px;color:var(--silver)}
 .kpi strong{display:block;font-size:27px;font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums}
 .kpi strong em{font-style:normal;font-size:14px;font-weight:600;color:var(--sub);margin-left:2px}
 .kpi span{display:block;font-size:11.5px;color:var(--sub);margin-top:3px}
+/* 흐름 */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:6px}
 .flow div{position:relative;text-align:center;padding:14px 4px 12px;background:#F6F8FB;border:1px solid var(--line)}
 .flow div:first-child{border-radius:12px 0 0 12px}.flow div:last-child{border-radius:0 12px 12px 0}
@@ -49,6 +53,7 @@ header .per{font-size:13px;color:var(--silver)}
 .flow b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
 .flow small{font-size:11.5px;color:var(--sub)}
 .flow i{display:block;font-style:normal;font-size:11px;color:var(--navy2);font-weight:600;margin-bottom:5px}
+/* 베스트 */
 .best a{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .best a:first-of-type{border-top:0;padding-top:2px}
 .rk{flex:none;width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
@@ -56,6 +61,7 @@ header .per{font-size:13px;color:var(--silver)}
 .best .tx small{font-size:12px;color:var(--sub)}
 .tag{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;margin-right:6px;color:#fff}
 .t-당근{background:var(--dg)}.t-인스타{background:var(--ig)}.t-쓰레드{background:var(--th)}.t-블로그{background:var(--bl)}.t-영상{background:var(--vd)}
+/* 그래프 */
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sub);margin-top:10px}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:0}
 .two{display:grid;grid-template-columns:1fr;gap:0}
@@ -64,6 +70,7 @@ header .per{font-size:13px;color:var(--silver)}
 .donut ul{list-style:none;margin:0;padding:0;font-size:13px;flex:1}
 .donut li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
 .donut li:last-child{border:0}.donut li b{font-variant-numeric:tabular-nums}
+/* 소통 */
 .talk{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .talk .col{background:#F6F8FB;border-radius:12px;padding:13px}
 .talk h3{font-size:13px;margin:0 0 10px}
@@ -71,6 +78,7 @@ header .per{font-size:13px;color:var(--silver)}
 .bar span{float:right;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .bar u{display:block;height:6px;border-radius:4px;background:#E2E7EE;margin-top:5px;overflow:hidden;text-decoration:none}
 .bar u i{display:block;height:100%;border-radius:4px}
+/* 채널 */
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin:22px -16px 0;padding-left:16px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font:600 13.5px Pretendard,sans-serif;color:var(--sub)}
@@ -93,6 +101,14 @@ header .per{font-size:13px;color:var(--silver)}
 .home b{display:block;font-size:14.5px}.home small{font-size:12px;color:var(--sub)}.home i{font-style:normal;font-size:18px;color:var(--navy2)}
 footer{text-align:center;font-size:12px;color:var(--sub);margin-top:28px;line-height:1.7}
 [hidden]{display:none!important}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.bd div{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff}
+.bd b{display:block;font-size:14.5px;font-weight:700;word-break:keep-all}
+.bd small{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12.5px;color:#3B4B68}
+.bd small:before{content:"";width:7px;height:7px;border-radius:50%;background:#2E9E6B}
+.bd .off{border-style:dashed;background:#F7F9FC}
+.bd .off b{color:#7C879B}.bd .off small{color:#8A94A8}.bd .off small:before{background:#C5CCD8}
+.bd a{float:right;font-size:12px;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1px solid #B9C4D3}
 .late{display:flex;gap:10px;align-items:flex-start;margin-top:10px;background:#FFE38A;border:1.5px solid #E0A800;border-radius:14px;padding:13px 14px;font-size:14px;font-weight:700;line-height:1.5;color:#3A2A00;word-break:keep-all}
 .late:before{content:"!";flex:none;width:22px;height:22px;border-radius:50%;background:#3A2A00;color:#FFE38A;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 </style></head><body>
@@ -118,6 +134,7 @@ footer{text-align:center;font-size:12px;color:var(--sub);margin-top:28px;line-he
   <div class="card"><h2>주간 흐름</h2><p class="cap">막대는 그 주에 올린 콘텐츠 수, 선은 조회수예요.</p><div id="chart"></div><div class="legend" id="lg"></div></div>
   <div class="card"><h2>채널별 콘텐츠</h2><p class="cap">어느 채널에 얼마나 올렸는지예요.</p><div class="donut" id="donut"></div></div>
  </div>
+ <div class="card" id="bdC"><h2>채널별 진행 현황</h2><p class="cap">지금 진행 중인 채널과, 아직 시작하지 않은 채널이에요.</p><div class="bd" id="bd"></div></div>
  <div class="card" id="talkC"><h2>매장 계정으로 직접 한 소통</h2><p class="cap">동네 이웃 계정을 찾아가 인사하고, 손님 댓글에 답한 수예요.</p><div class="talk" id="talk"></div></div>
  <div class="tabs" id="tabs"></div>
  <div class="card" id="panel" style="margin-top:10px"></div>
@@ -156,12 +173,17 @@ function show(d){
  $('kpis').innerHTML=[['올린 콘텐츠',k.posts,'건','글·사진·영상 모두'],['누적 조회',k.views,'회',k.vsrc||'당근·쓰레드 기준'],['받은 반응',k.react,'개','좋아요·관심·댓글'],['직접 소통',k.talks,'건','이웃 인사·댓글 답글']]
   .map(function(x){return x[1]==null?'':'<div class="kpi"><small>'+x[0]+'</small><strong>'+N(x[1])+'<em>'+x[2]+'</em></strong><span>'+x[3]+'</span></div>'}).join('');
  $('flow').innerHTML=[['올리고',k.posts,'콘텐츠'],['보이고',k.views,'조회'],['반응하고',k.react,'좋아요·댓글'],['대화하고',k.talks,'소통']].map(function(x){return '<div><i>'+x[0]+'</i><b>'+(x[1]==null?'-':N(x[1]))+'</b><small>'+x[2]+'</small></div>'}).join('');
+ // 베스트
  if(d.best&&d.best.length){$('best').innerHTML=d.best.map(function(x,i){var m=[];if(x.v!=null)m.push('조회 '+N(x.v));if(x.l!=null)m.push((x.ch=='당근'?'관심 ':'좋아요 ')+N(x.l));if(x.c)m.push('댓글 '+N(x.c));
   var inner='<span class="rk">'+(i+1)+'</span><div class="tx"><p>'+esc(x.t)+'</p><small><span class="tag t-'+x.ch+'">'+x.ch+'</span>'+md(x.d)+' · '+m.join(' · ')+'</small></div>';
   return x.u?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+inner+'</a>':'<a>'+inner+'</a>'}).join('')}else $('bestC').hidden=true;
  chart(d.weeks);donut(cnt);
+ // 소통
  if(d.talk){var mx=Math.max.apply(0,Object.keys(d.talk).map(function(c){return Math.max(d.talk[c].f,d.talk[c].c,d.talk[c].r)}))||1;
   $('talk').innerHTML=Object.keys(d.talk).map(function(c){var t=d.talk[c];return '<div class="col"><h3><span class="tag t-'+c+'">'+c+'</span></h3>'+[['이웃 계정 팔로우',t.f],['이웃 글에 댓글',t.c],['손님 댓글에 답글',t.r]].map(function(x){return '<div class="bar">'+x[0]+'<span>'+N(x[1])+'</span><u><i style="width:'+Math.max(3,x[1]/mx*100)+'%;background:'+C[c]+'"></i></u></div>'}).join('')+'</div>'}).join('')}else $('talkC').hidden=true;
+ // 채널 탭
+ var BD=[['당근 소식·스토리',dg.posts.length+dg.story.length],['인스타그램',ig.length],['쓰레드',th.length],['공식 블로그',bl.official.length],['인플루언서·C랭크 최적화 블로그',bl.partner.length],['네이버 클립',bl.video.filter(function(x){return x.k=='네이버 클립'}).length],['유튜브 쇼츠',bl.video.filter(function(x){return x.k=='유튜브 쇼츠'}).length]].concat((d.on2||[]).map(function(n){return [n,-1]})).concat((d.off||[]).map(function(n){return [n,0]}));
+ $('bd').innerHTML=BD.map(function(x){return x[1]?'<div><b>'+esc(x[0])+'</b><small>진행 중'+(x[1]>0?' · '+x[1]+'건':'')+'</small></div>':'<div class="off"><b>'+esc(x[0])+'</b><small>시작 전<a href="https://bkeyad.co.kr/#contact" style="margin-left:auto">알아보기</a></small></div>'}).join('');
  var T=[['당근',cnt.당근],['인스타',cnt.인스타],['쓰레드',cnt.쓰레드],['블로그',bl.official.length+bl.partner.length],['영상',bl.video.length]];if(d.power)T.push(['파워링크','']);
  $('tabs').innerHTML=T.map(function(t,i){return '<button data-t="'+t[0]+'"'+(i?'':' class="on"')+'>'+t[0]+'<b>'+t[1]+'</b></button>'}).join('');
  $('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call($('tabs').children,function(x){x.classList.toggle('on',x===b)});panel(b.dataset.t)};
