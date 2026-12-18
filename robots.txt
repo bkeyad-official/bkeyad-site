@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /r/
+Disallow: /ad/
 Allow: /r/icon-512.png
 
 Sitemap: https://bkeyad.co.kr/sitemap.xml
