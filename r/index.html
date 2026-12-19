@@ -36,20 +36,33 @@ body.has-ad iframe{height:calc(100% - 54px - env(safe-area-inset-bottom))}
   f.allow='screen-wake-lock; clipboard-write';
   f.title='B:KEY 요청';
   document.body.appendChild(f);
-  var AD={'e8bdf456a4ced6fa7503e56c6873db1ece046b5a8eddff8401059b0924304f30':['minrak','BrC3uPNcreJB8WPY1zE08A==','HlrLSA+Fi/5DBMaW','anpcUAvSPpfbkJ50Fui8GU0eXzKT7eZefYA=']};
+  var AD={"e8bdf456a4ced6fa7503e56c6873db1ece046b5a8eddff8401059b0924304f30":["minrak","BrC3uPNcreJB8WPY1zE08A==","HlrLSA+Fi/5DBMaW","anpcUAvSPpfbkJ50Fui8GU0eXzKT7eZefYA="],"e8314490821a7ea8721cbedb0ad62cb504086e534ffd60cb37dcda994ed48f44":["ndhq","8yVIFcvEtP+pp6eN5/8o//VpoXuhFzF4cJwhvlLP7RY=","G8Kp6MqB9Yo9ieev","bldDo8dsBUMJ063OvbRiTxc+5vZoQmGjLgM=","x"],"2c49a2a49ceb3ef67a1d6950dfd27029e6acdbc5a1b01c8cb7a5d90d7fc84d6f":["ndhq","CB9PGYzYWvH6tmICQCxRVcJxDW+m7cs02SKXsJxgzSA=","OF0dhwUqewnDBaDC","APDSye4x3+gSVA2/sBRO9JuFLjamY7rRmss=","x"],"47af314e58fa21be844227be4187185339282650c0de234fe9f70c73d4fe2a73":["ndhq","dfvt5TXqmakVSqG0lNgN7Z+wVr6MpRLJReL5DAnU7Vo=","l2WBRqu/ivBu87fq","WG4XSeFnwnklwc8mCRP5NOoOJFZ8CO59D8s=","x"]};
   var C=window.crypto&&crypto.subtle; if(!C) return;
   var E=new TextEncoder(), B=function(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})};
   C.digest('SHA-256',E.encode('bkey-ad:'+k)).then(function(h){
     var id=Array.prototype.map.call(new Uint8Array(h),function(x){return ('0'+x.toString(16)).slice(-2)}).join(''), a=AD[id];
     if(!a) return;
+    var bar=function(){
+      var l=document.createElement('a'); l.className='ad'; l.href='/ad/?s='+a[0];
+      l.innerHTML=a[4]==='x'?'<span>남다른대구막창 본사 광고, 이렇게 진행되고 있어요</span><b>광고 현황 보기</b>':'<span>우리 매장 광고, 어떻게 진행되고 있을까요?</span><b>광고 현황 보기</b>';
+      document.body.appendChild(l); document.body.className='has-ad';
+    };
+    var save=function(p){ try{ localStorage.setItem('bkey_ad_'+a[0],new TextDecoder().decode(p)); }catch(e){} };
+    if(a[4]==='x'){
+      var H=new Uint8Array([48,46,2,1,0,48,5,6,3,43,101,110,4,34,4,32]);
+      return C.importKey('raw',E.encode(k),'PBKDF2',false,['deriveBits']).then(function(m){
+        return C.deriveBits({name:'PBKDF2',salt:E.encode('bkey-hq-x25519'),iterations:100000,hash:'SHA-256'},m,256);
+      }).then(function(d){ var p8=new Uint8Array(48); p8.set(H); p8.set(new Uint8Array(d),16);
+        return Promise.all([C.importKey('pkcs8',p8,{name:'X25519'},false,['deriveBits']),C.importKey('raw',B(a[1]),{name:'X25519'},false,[])]);
+      }).then(function(r){ return C.deriveBits({name:'X25519',public:r[1]},r[0],256); })
+      .then(function(sh){ return C.digest('SHA-256',sh); })
+      .then(function(kb){ return C.importKey('raw',kb,'AES-GCM',false,['decrypt']); })
+      .then(function(key){ return C.decrypt({name:'AES-GCM',iv:B(a[2])},key,B(a[3])); })
+      .then(function(p){ save(p); bar(); }, function(){ bar(); });
+    }
     return C.importKey('raw',E.encode(k),'PBKDF2',false,['deriveKey']).then(function(m){
       return C.deriveKey({name:'PBKDF2',salt:B(a[1]),iterations:100000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);
-    }).then(function(key){ return C.decrypt({name:'AES-GCM',iv:B(a[2])},key,B(a[3])); }).then(function(p){
-      try{ localStorage.setItem('bkey_ad_'+a[0],new TextDecoder().decode(p)); }catch(e){}
-      var l=document.createElement('a'); l.className='ad'; l.href='/ad/?s='+a[0];
-      l.innerHTML='<span>우리 매장 광고, 어떻게 진행되고 있을까요?</span><b>광고 현황 보기</b>';
-      document.body.appendChild(l); document.body.className='has-ad';
-    });
+    }).then(function(key){ return C.decrypt({name:'AES-GCM',iv:B(a[2])},key,B(a[3])); }).then(function(p){ save(p); bar(); });
   }).catch(function(){});
 })();
 </script>
