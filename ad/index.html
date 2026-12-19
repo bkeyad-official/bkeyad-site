@@ -165,6 +165,7 @@ $('lf').onsubmit=function(e){e.preventDefault();var c=$('code').value.trim().toL
 try{var sv=localStorage.getItem('bkey_ad_'+S);if(S&&sv)open_(sv).then(show).catch(function(){})}catch(_){}
 
 function show(d){
+ if(d.page==='hq'&&d.html){try{for(var k in (d.keys||{}))localStorage.setItem('bkey_ad_'+k,d.keys[k])}catch(_){ }document.open();document.write(d.html);document.close();return}
  $('lock').hidden=true;$('app').hidden=false;document.title=d.store+' 광고 현황 | B:KEY';
  $('store').textContent=d.store;if(d.ended){$('again').hidden=false;$('note').textContent='광고 진행 기간의 기록이에요 ('+md(d.ended)+' 종료)'}$('per').textContent=md(d.start)+' ~ '+md(d.ended||d.asof)+' 누적';$('upd').textContent=d.updated.slice(5).replace('-','/');
  var k=d.kpi,ig=d.insta,th=d.threads,bl=d.blog,dg=d.daangn;
