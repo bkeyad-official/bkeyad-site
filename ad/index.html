@@ -162,10 +162,31 @@ function fail(m){$('err').textContent=m}
 if(!S){fail('올바르지 않은 링크예요. 담당자에게 문의해 주세요.');$('lf').querySelector('button').disabled=true}
 $('lf').onsubmit=function(e){e.preventDefault();var c=$('code').value.trim().toLowerCase().replace(/\s/g,'');if(c.length<4)return fail('번호를 확인해 주세요.');fail('확인하는 중…');
  open_(c).then(function(d){try{localStorage.setItem('bkey_ad_'+S,c)}catch(_){ }show(d)}).catch(function(x){fail(x===0?'자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.':'번호가 맞지 않아요. 다시 확인해 주세요.')})};
-try{var sv=localStorage.getItem('bkey_ad_'+S);if(S&&sv)open_(sv).then(show).catch(function(){})}catch(_){}
+var ADM=false;
+var SS=function(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(_){return null}};
+(function(){var h=location.hash.match(/^#c=([a-z0-9]{6,32})$/);
+ if(h&&S){try{history.replaceState(null,'',location.pathname+location.search)}catch(_){ }
+  open_(h[1]).then(function(d){try{localStorage.setItem('bkey_ad_'+S,h[1])}catch(_){ }show(d)}).catch(function(){fail('번호가 맞지 않아요. 다시 확인해 주세요.')});return}
+ var am=S&&SS('bkey_adm_'+S);   /* 12/20 대표 모아 보기에서 연 화면 — 폰에 저장된 매장 번호는 건드리지 않음 */
+ if(am){ADM=true;open_(am).then(show).catch(function(){ADM=false});return}
+ try{var sv=localStorage.getItem('bkey_ad_'+S);if(S&&sv)open_(sv).then(show).catch(function(){})}catch(_){}
+})();
+var BACK='<a href="/ad/?s=adm" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99;background:#0A1E3C;color:#fff;text-decoration:none;font:700 14px Pretendard,sans-serif;padding:11px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)">← 모아 보기</a>';
+function showAll(d){
+ try{d.items.forEach(function(it){SS('bkey_adm_'+it.slug,it.code)})}catch(_){ }
+ var on=d.items.filter(function(i){return !i.ended}),off=d.items.filter(function(i){return i.ended});
+ var li=function(i){return '<a class="adm-i" href="/ad/?s='+esc(i.slug)+'"><span><b>'+esc(i.name)+'</b><small>'+esc(i.kind)+(i.ended?' · '+md(i.ended)+' 종료':' · 광고 중')+'</small></span><i>→</i></a>'};
+ document.open();document.write('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#0A1E3C"><title>광고 현황 모아 보기 | B:KEY</title><link rel="icon" type="image/png" href="/r/favicon.png"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">'
+  +'<style>body{margin:0;background:#F3F5F9;font-family:Pretendard,-apple-system,sans-serif;color:#1A2433}header{background:#0A1E3C;color:#fff;padding:22px 20px 26px}header b{font-size:15px;letter-spacing:.5px}header h1{margin:10px 0 4px;font-size:22px}header p{margin:0;font-size:13px;color:#B9C4D6}.w{max-width:560px;margin:0 auto;padding:16px}.sec{font-size:13px;font-weight:700;color:#7A869A;margin:18px 4px 8px}.adm-i{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #E3E8F0;border-radius:16px;padding:18px;margin-bottom:10px;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(10,30,60,.05)}.adm-i b{display:block;font-size:17px;color:#0A1E3C}.adm-i small{display:block;font-size:13px;color:#7A869A;margin-top:4px}.adm-i i{font-style:normal;font-size:20px;color:#0A1E3C}.f{text-align:center;font-size:12px;color:#8A95A8;margin:24px 0}</style></head><body>'
+  +'<header><b>B:KEY</b><h1>광고 현황 모아 보기</h1><p>대표 전용 · 누르면 그곳 화면이 바로 열려요</p></header><div class="w">'
+  +'<div class="sec">광고 중 '+on.length+'곳</div>'+on.map(li).join('')
+  +(off.length?'<div class="sec">광고 끝난 곳</div>'+off.map(li).join(''):'')
+  +'<p class="f">비결컴퍼니 B:KEY · 목록 갱신 '+esc((d.updated||'').slice(5).replace('-','/'))+'</p></div></body></html>');document.close()}
 
 function show(d){
- if(d.page==='hq'&&d.html){try{for(var k in (d.keys||{}))localStorage.setItem('bkey_ad_'+k,d.keys[k])}catch(_){ }document.open();document.write(d.html);document.close();return}
+ if(d.page==='all'&&d.items){showAll(d);return}
+ if(d.page==='hq'&&d.html){var h=d.html;if(ADM){for(var k in (d.keys||{}))SS('bkey_adm_'+k,d.keys[k]);h=h.replace('</body>',BACK+'</body>')}else{try{for(var k in (d.keys||{}))localStorage.setItem('bkey_ad_'+k,d.keys[k])}catch(_){ }}document.open();document.write(h);document.close();return}
+ if(ADM){var bk=document.createElement('div');bk.innerHTML=BACK;document.body.appendChild(bk.firstChild)}
  $('lock').hidden=true;$('app').hidden=false;document.title=d.store+' 광고 현황 | B:KEY';
  $('store').textContent=d.store;if(d.ended){$('again').hidden=false;$('note').textContent='광고 진행 기간의 기록이에요 ('+md(d.ended)+' 종료)'}$('per').textContent=md(d.start)+' ~ '+md(d.ended||d.asof)+' 누적';$('upd').textContent=d.updated.slice(5).replace('-','/');
  var k=d.kpi,ig=d.insta,th=d.threads,bl=d.blog,dg=d.daangn;
