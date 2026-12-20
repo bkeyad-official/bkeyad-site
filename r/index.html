@@ -36,7 +36,7 @@ body.has-ad iframe{height:calc(100% - 54px - env(safe-area-inset-bottom))}
   f.allow='screen-wake-lock; clipboard-write';
   f.title='B:KEY 요청';
   document.body.appendChild(f);
-  var AD={"e8bdf456a4ced6fa7503e56c6873db1ece046b5a8eddff8401059b0924304f30":["minrak","BrC3uPNcreJB8WPY1zE08A==","HlrLSA+Fi/5DBMaW","anpcUAvSPpfbkJ50Fui8GU0eXzKT7eZefYA="],"e8314490821a7ea8721cbedb0ad62cb504086e534ffd60cb37dcda994ed48f44":["ndhq","8yVIFcvEtP+pp6eN5/8o//VpoXuhFzF4cJwhvlLP7RY=","G8Kp6MqB9Yo9ieev","bldDo8dsBUMJ063OvbRiTxc+5vZoQmGjLgM=","x"],"2c49a2a49ceb3ef67a1d6950dfd27029e6acdbc5a1b01c8cb7a5d90d7fc84d6f":["ndhq","CB9PGYzYWvH6tmICQCxRVcJxDW+m7cs02SKXsJxgzSA=","OF0dhwUqewnDBaDC","APDSye4x3+gSVA2/sBRO9JuFLjamY7rRmss=","x"],"47af314e58fa21be844227be4187185339282650c0de234fe9f70c73d4fe2a73":["ndhq","dfvt5TXqmakVSqG0lNgN7Z+wVr6MpRLJReL5DAnU7Vo=","l2WBRqu/ivBu87fq","WG4XSeFnwnklwc8mCRP5NOoOJFZ8CO59D8s=","x"]};
+  var AD={"e8bdf456a4ced6fa7503e56c6873db1ece046b5a8eddff8401059b0924304f30":["minrak","BrC3uPNcreJB8WPY1zE08A==","HlrLSA+Fi/5DBMaW","anpcUAvSPpfbkJ50Fui8GU0eXzKT7eZefYA="],"e8314490821a7ea8721cbedb0ad62cb504086e534ffd60cb37dcda994ed48f44":["ndhq","8yVIFcvEtP+pp6eN5/8o//VpoXuhFzF4cJwhvlLP7RY=","G8Kp6MqB9Yo9ieev","bldDo8dsBUMJ063OvbRiTxc+5vZoQmGjLgM=","x"],"2c49a2a49ceb3ef67a1d6950dfd27029e6acdbc5a1b01c8cb7a5d90d7fc84d6f":["ndhq","CB9PGYzYWvH6tmICQCxRVcJxDW+m7cs02SKXsJxgzSA=","OF0dhwUqewnDBaDC","APDSye4x3+gSVA2/sBRO9JuFLjamY7rRmss=","x"],"47af314e58fa21be844227be4187185339282650c0de234fe9f70c73d4fe2a73":["ndhq","dfvt5TXqmakVSqG0lNgN7Z+wVr6MpRLJReL5DAnU7Vo=","l2WBRqu/ivBu87fq","WG4XSeFnwnklwc8mCRP5NOoOJFZ8CO59D8s=","x"],"02120abf74c4db537afbbbf93ab0e14a01c5ea4d6c6cce96833b68a67f268712":["adm","yE/MWh3iwBk7KJU79siCAWd7i2b4Tz5H78TWvx5DvVg=","NnRzPqPwGThY5g8W","QJZxXadj/67ULn1bd9mF6ThQTQl44rmw+Dc6Eg==","x","<span>광고 중인 곳 한눈에 보기 (대표 전용)</span><b>광고 현황</b>"]};
   var C=window.crypto&&crypto.subtle; if(!C) return;
   var E=new TextEncoder(), B=function(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})};
   C.digest('SHA-256',E.encode('bkey-ad:'+k)).then(function(h){
@@ -44,7 +44,7 @@ body.has-ad iframe{height:calc(100% - 54px - env(safe-area-inset-bottom))}
     if(!a) return;
     var bar=function(){
       var l=document.createElement('a'); l.className='ad'; l.href='/ad/?s='+a[0];
-      l.innerHTML=a[4]==='x'?'<span>남다른대구막창 본사 광고, 이렇게 진행되고 있어요</span><b>광고 현황 보기</b>':'<span>우리 매장 광고, 어떻게 진행되고 있을까요?</span><b>광고 현황 보기</b>';
+      l.innerHTML=a[5]?a[5]:a[4]==='x'?'<span>남다른대구막창 본사 광고, 이렇게 진행되고 있어요</span><b>광고 현황 보기</b>':'<span>우리 매장 광고, 어떻게 진행되고 있을까요?</span><b>광고 현황 보기</b>';
       document.body.appendChild(l); document.body.className='has-ad';
     };
     var save=function(p){ try{ localStorage.setItem('bkey_ad_'+a[0],new TextDecoder().decode(p)); }catch(e){} };
