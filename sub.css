@@ -1,0 +1,96 @@
+/* 서비스·사례 페이지 공통 (첫 화면과 같은 색·글꼴) */
+:root{--navy:#0A1E3C;--deep:#061429;--silver:#B9C4D3;--steel:#66748A;--fog:#EEF1F5;--line:rgba(10,30,60,.15);
+--display:"Hahmlet","Noto Serif KR","Nanum Myeongjo",serif;
+--body:"Wanted Sans Variable","Wanted Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+--latin:"Cormorant Garamond","Hahmlet",serif;--gut:clamp(22px,5.2vw,84px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--body);color:var(--navy);background:#fff;font-size:17px;line-height:1.85;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2{font-family:var(--display);font-weight:500;letter-spacing:-.04em;text-wrap:balance}
+:focus-visible{outline:2px solid #7f93b3;outline-offset:3px}
+.in{max-width:1080px;margin:0 auto;padding:0 var(--gut)}
+.wm{font-family:var(--latin);font-weight:600;letter-spacing:.2em;display:inline-flex;align-items:center;gap:.2em;line-height:1;white-space:nowrap}
+.wm svg{height:.64em;width:.32em;--c:currentColor;flex:none}
+.wm small{font-family:var(--body);font-size:.5em;font-weight:600;letter-spacing:.04em;margin-left:.9em;opacity:.8}
+
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1360px;display:flex;align-items:center;height:84px}
+.top .wm{font-size:25px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500}
+.top nav a{opacity:.85}.top nav a:hover{opacity:1}
+.top .ask{border:1px solid currentColor;padding:9px 18px;font-size:14px;font-weight:600;opacity:1}
+
+.ph{background:var(--navy);color:#fff;padding:clamp(48px,7vw,110px) 0 clamp(56px,8vw,120px)}
+.crumb{font-size:13.5px;color:var(--silver);margin-bottom:clamp(22px,3vw,40px)}
+.crumb i{font-style:normal;margin:0 .6em;opacity:.5}.crumb a:hover{color:#fff}
+.ph h1{font-size:clamp(38px,6vw,84px);line-height:1.16}
+.ph .lead{margin-top:clamp(22px,3vw,36px);max-width:640px;color:#d5dce6;font-size:clamp(16.5px,1.4vw,19px)}
+
+.art{padding-top:clamp(40px,6vw,90px);padding-bottom:clamp(60px,8vw,120px)}
+.art>figure{margin-bottom:clamp(36px,5vw,70px)}
+.art>figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.art>figure.logo{background:#FBF8F3;border:1px solid var(--line);padding:clamp(30px,5vw,60px);display:flex;justify-content:center}
+.art>figure.logo img{width:min(440px,80%);aspect-ratio:auto}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--navy);border-bottom:1px solid var(--line)}
+.stats div{padding:26px 18px 24px 0}
+.stats div+div{padding-left:18px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.03em;line-height:1.15}
+.stats span{display:block;margin-top:8px;font-size:14px;color:#4a5a72;line-height:1.5}
+.note{font-size:13.5px;color:var(--steel);margin:14px 0 clamp(40px,5vw,70px);line-height:1.7}
+
+.blk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,4vw,60px);padding:clamp(30px,4vw,48px) 0;border-top:1px solid var(--line)}
+.blk:first-of-type{border-top-color:var(--navy)}
+.blk h2{font-size:clamp(22px,2.2vw,28px);line-height:1.35}
+.blk>p,.blk>ul,.blk>ol{grid-column:2}
+.blk p+p,.blk ul+p,.blk p+ul{margin-top:14px}
+.blk ul,.blk ol{list-style:none;counter-reset:n}
+.blk li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid var(--line)}
+.blk li:first-child{padding-top:0}
+.blk ul li::before{content:"";position:absolute;left:2px;top:.85em;width:8px;height:8px;border:1.5px solid var(--navy);border-radius:50%}
+.blk li:first-child::before{top:calc(.85em - 12px)}
+.blk ol li{counter-increment:n;padding-left:40px}
+.blk ol li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--latin);font-weight:600;font-size:15px;color:var(--steel)}
+.blk ol li:first-child::before{top:0}
+.blk li b{display:block;font-weight:700}
+.blk li span{display:block;color:#33445e}
+
+.cta{margin-top:clamp(50px,6vw,90px);background:var(--deep);color:#fff;padding:clamp(34px,5vw,64px)}
+.cta h2{font-size:clamp(28px,3.4vw,44px);line-height:1.25}
+.cta p{margin-top:12px;color:#c9d2df}
+.cta .btns{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font-weight:700}
+.cta .tel{border:1px solid var(--silver);font-family:var(--latin);font-size:22px;letter-spacing:.03em;font-weight:600}
+.cta .go{background:#fff;color:var(--navy)}
+
+.more{margin-top:clamp(50px,6vw,90px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,70px)}
+.more h2{font-size:19px;padding-bottom:12px;border-bottom:1px solid var(--navy)}
+.more ul{list-style:none}
+.more li a{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-weight:500}
+.more li a::after{content:"→";color:var(--steel)}
+.more li a:hover{color:#2b4a7a}
+.more li.me a{color:var(--steel);pointer-events:none}.more li.me a::after{content:"보는 중";font-size:13px}
+
+footer{background:var(--deep);color:#93a1b8;font-size:13.5px;line-height:1.9;padding:34px 0 44px}
+footer .in{max-width:1360px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+footer .wm{font-size:28px;color:var(--silver)}
+.mcall{display:none}
+
+@media (max-width:900px){
+ body{font-size:16.5px;padding-bottom:58px}
+ .top .in{height:66px}.top .wm{font-size:21px}
+ .top nav a:not(.ask){display:none}.top .ask{padding:7px 14px;font-size:13px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats div,.stats div+div{padding:20px 14px 18px 0;border-left:0}
+ .stats div:nth-child(2n){padding-left:16px;border-left:1px solid var(--line)}
+ .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+ .blk{grid-template-columns:minmax(0,1fr);gap:12px}
+ .blk>p,.blk>ul,.blk>ol{grid-column:1}
+ .more{grid-template-columns:minmax(0,1fr)}
+ .cta .btns a{flex:1 1 100%}
+ .mcall{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;height:58px;background:var(--navy);border-top:1px solid rgba(185,196,211,.3)}
+ .mcall a{flex:1;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15.5px}
+ .mcall a+a{background:#fff;color:var(--navy)}
+}
