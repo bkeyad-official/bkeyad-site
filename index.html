@@ -185,6 +185,14 @@ a.yh[hidden]{display:none!important}
 .steps .n{font-family:var(--latin);font-style:italic;font-size:clamp(40px,3.6vw,58px);line-height:1;color:var(--silver);display:block}
 .steps h3{font-size:clamp(21px,1.8vw,28px);margin-top:20px;line-height:1.35}
 .steps p{font-size:15.5px;color:#c3ccda;margin-top:10px;line-height:1.75}
+.steps.pv{padding-top:46px}.steps .n{font-size:clamp(30px,2.6vw,40px)}
+.ps{display:block;width:100%;height:auto;margin-bottom:22px;fill:none;stroke:#dfe6ef;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.ps .fl{fill:var(--navy)}.ps .lo{stroke:rgba(185,196,211,.3)}.ps .so,.ps .dot{fill:#fff;stroke:none}.ps .hi{stroke:#fff;stroke-width:4}.ps .rec{fill:#fff;stroke:none}.ps .gr{stroke:#fff;stroke-width:3}.ps .bars rect{fill:rgba(185,196,211,.24);stroke:none;transform-box:fill-box;transform-origin:bottom}.ps .ln{stroke:#fff}.ps .mg{transform:translate(150px,100px)}.ps .nd{fill:var(--navy)}.ps .on{stroke:#fff}
+.pk{position:absolute;left:calc(var(--pp,1)*100%);top:0;width:22px;height:36px;margin:-18px 0 0 -30px;background:var(--navy);padding:0 3px}.pk svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;transform:rotate(-90deg)}
+.go .ps .dr,.go .ps .hi,.go .ps .gr,.go .ps .ln{stroke-dasharray:1;animation:p-dr 1.3s ease-out both}.go .ps .hi{animation-delay:1.4s}.go .ps .gr{animation-delay:.9s;animation-duration:1.6s}.go .ps .l2{animation-delay:.35s}.go .ps .l3{animation-delay:.7s}
+.go .ps .ty{stroke-dasharray:92;animation:p-ty 1.4s steps(9) .5s both}.go .ps .cu{animation:p-bl 1s steps(1) infinite}.go .ps .mg{animation:p-mg 7s ease-in-out infinite}
+.go .ps .nd.on{animation:p-in .6s .9s both}.go .ps .n2{animation-delay:1.25s}.go .ps .n3{animation-delay:1.6s}.go .ps .rec{animation:p-bl 1.4s steps(1) infinite}.go .ps .cam{transform-origin:71px 96px;animation:p-pan 5s ease-in-out infinite alternate}.go .ps .po{animation:p-up .8s 1s both}.go .ps .p2{animation-delay:1.7s}.go .ps .bars rect{animation:p-ba .9s ease-out both}.go .ps .dot{animation:p-in .5s 2.3s both}
+@keyframes p-dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes p-ty{from{stroke-dashoffset:92}to{stroke-dashoffset:0}}@keyframes p-bl{50%{opacity:0}}@keyframes p-mg{0%,100%{transform:translate(150px,100px)}35%{transform:translate(76px,86px)}65%{transform:translate(100px,118px)}}@keyframes p-in{from{opacity:0}to{opacity:1}}@keyframes p-pan{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}@keyframes p-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes p-ba{from{transform:scaleY(0)}to{transform:none}}
+@media(max-width:900px){.pk{margin-left:-26px}}@media(max-width:620px){.steps.pv{row-gap:54px}.ps{max-width:300px;margin-left:-6px}}
 
 /* 업종 */
 .ind{padding:clamp(80px,10vw,160px) 0}
@@ -396,11 +404,12 @@ footer .nbi{margin-top:5px}
 
 <section class="proc" id="process"><div class="wrap">
  <header class="sh"><h2>진행 방식</h2><p>처음 미팅부터 매달 받아 보시는 리포트까지, 무엇을 왜 하는지 숫자와 함께 설명드립니다.</p></header>
- <ol class="steps" id="steps">
-  <li><span class="n">01</span><h3>시장과 검색어 진단</h3><p>고객이 실제로 검색하는 단어와 경쟁사를 먼저 살핍니다.</p></li>
-  <li><span class="n">02</span><h3>채널 설계와 견적</h3><p>예산 안에서 효과가 큰 순서대로 채널을 고르고 항목별 견적을 드립니다.</p></li>
-  <li><span class="n">03</span><h3>제작과 운영</h3><p>촬영, 원고, 소식 발행을 일정에 맞춰 진행하고 확인을 받은 뒤 내보냅니다.</p></li>
-  <li><span class="n">04</span><h3>월간 리포트</h3><p>노출과 유입, 반응을 정리해 다음 달 방향과 함께 보고드립니다.</p></li>
+ <ol class="steps pv" id="steps">
+  <li><svg class="ps ps1" viewBox="0 0 240 150" aria-hidden="true"><rect class="dr" pathLength="1" x="28" y="22" width="184" height="36" rx="18"/><circle cx="48" cy="38" r="6"/><path d="M52.500 42.500l5 5"/><path class="ty" d="M70 40h92"/><path class="cu" d="M170 32v16"/><g class="lo"><path d="M40 82h94M40 104h120M40 126h74"/></g><path class="hi" pathLength="1" d="M40 104h120"/><g class="mg"><circle class="fl" cx="0" cy="0" r="21"/><path d="M15 15l17 17" stroke-width="5"/></g></svg><span class="n">01</span><h3>시장과 검색어 진단</h3><p>고객이 실제로 검색하는 단어와 경쟁사를 먼저 살핍니다.</p></li>
+  <li><svg class="ps ps2" viewBox="0 0 240 150" aria-hidden="true"><g class="lo"><path d="M120 80L48 40M120 80L192 40M120 80L36 112M120 80L204 112M120 80V132"/></g><path class="ln l1" pathLength="1" d="M120 80L48 40"/><path class="ln l2" pathLength="1" d="M120 80L192 40"/><path class="ln l3" pathLength="1" d="M120 80L204 112"/><g class="nd"><circle cx="36" cy="112" r="13"/><circle cx="120" cy="134" r="12"/></g><g class="nd on n1"><circle cx="48" cy="40" r="17"/><path d="M48 48q-8-9-8-13a8 8 0 0 1 16 0q0 4-8 13z"/></g><g class="nd on n2"><circle cx="192" cy="40" r="17"/><path d="M187 32l13 8-13 8z"/></g><g class="nd on n3"><circle cx="204" cy="112" r="17"/><path d="M196 106h16v10h-9l-4 4v-4h-3z"/></g><circle class="fl" cx="120" cy="80" r="25"/><g transform="translate(120 78)"><g><circle cx="0" cy="-9" r="7"/><path d="M0-2v17M0 9h6M0 15h5"/></g></g></svg><span class="n">02</span><h3>채널 설계와 견적</h3><p>예산 안에서 효과가 큰 순서대로 채널을 고르고 항목별 견적을 드립니다.</p></li>
+  <li><svg class="ps ps3" viewBox="0 0 240 150" aria-hidden="true"><g class="cam"><rect class="fl" x="30" y="46" width="82" height="50" rx="6"/><path d="M112 62l24-12v42l-24-12z"/><circle cx="58" cy="71" r="14"/><circle cx="58" cy="71" r="6"/><circle class="rec" cx="98" cy="58" r="4"/></g><path d="M71 96l-20 40M71 96l20 40M71 96v32"/><rect class="fl" x="166" y="22" width="52" height="106" rx="9"/><path d="M184 30h16"/><g class="po p1"><rect x="173" y="40" width="38" height="36" rx="3"/><path class="so" d="M187 50l12 8-12 8z"/></g><g class="po p2"><rect x="173" y="82" width="38" height="36" rx="3"/><path d="M179 92h26M179 100h26M179 108h15"/></g></svg><span class="n">03</span><h3>제작과 운영</h3><p>촬영, 원고, 소식 발행을 일정에 맞춰 진행하고 확인을 받은 뒤 내보냅니다.</p></li>
+  <li><svg class="ps ps4" viewBox="0 0 240 150" aria-hidden="true"><rect class="fl" x="42" y="16" width="156" height="120" rx="5"/><path d="M58 34h52M58 44h30"/><path class="lo" d="M58 120h124"/><g class="bars"><rect style="animation-delay:.1s" x="66" y="96" width="14" height="24"/><rect style="animation-delay:.25s" x="92" y="86" width="14" height="34"/><rect style="animation-delay:.4s" x="118" y="90" width="14" height="30"/><rect style="animation-delay:.55s" x="144" y="72" width="14" height="48"/></g><path class="gr" pathLength="1" d="M62 88l30-12 26 5 28-20 26-14"/><circle class="dot" cx="172" cy="47" r="5"/></svg><span class="n">04</span><h3>월간 리포트</h3><p>노출과 유입, 반응을 정리해 다음 달 방향과 함께 보고드립니다.</p></li>
+ <li class="pk" aria-hidden="true"><svg viewBox="-12 -20 24 40"><g><circle cx="0" cy="-9" r="7"/><path d="M0-2v17M0 9h6M0 15h5"/></g></svg></li>
  </ol>
 </div></section>
 
@@ -519,4 +528,4 @@ window.addEventListener('scroll',req,{passive:true});window.addEventListener('re
 })();
 </script>
 <script>document.querySelectorAll('a.yh').forEach(a=>{if(a.dataset.url){a.href=a.dataset.url;a.hidden=false}})</script>
-</body></html>
+<script>(function(){var e=document.getElementById('steps');if(!e)return;var a=e.querySelectorAll('li:not(.pk)');if(!('IntersectionObserver' in window)){e.classList.add('go');return}var o=new IntersectionObserver(function(x){x.forEach(function(t){if(t.isIntersecting){t.target.classList.add('go');o.unobserve(t.target)}})},{threshold:.35});a.forEach(function(l){o.observe(l)})})()</script></body></html>
