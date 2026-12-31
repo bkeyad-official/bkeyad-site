@@ -58,8 +58,12 @@ section[id]{scroll-margin-top:72px}
 .btn{display:inline-block;background:#fff;color:var(--navy);padding:17px 32px;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:background .9s ease,color .9s ease}
 .hact .tel{font-family:var(--latin);font-weight:500;font-size:28px;letter-spacing:.05em;line-height:1.2;border-bottom:1px solid currentColor}
 .hero.k .hin>*{opacity:0;transform:translateY(14px)}
-.hero.k.ke .hin>*{opacity:1;transform:none;transition:opacity 1.5s ease,transform 1.5s ease}
-.hero.k.ke .hin>p{transition-delay:.18s}.hero.k.ke .hin>.hact{transition-delay:.36s}
+.hero.k.kt .hin>*{opacity:1;transform:none;transition:opacity 1.5s ease,transform 1.5s ease}
+.hero.k.kt .hin>p{transition-delay:.18s}.hero.k.kt .hin>.hact{transition-delay:.36s}
+.hin::before{content:'';position:absolute;z-index:-1;left:0;width:100vw;bottom:0;height:100vh;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:linear-gradient(90deg,rgba(6,18,38,.84) 0%,rgba(6,18,38,.6) 34%,rgba(6,18,38,0) 66%)}
+@media (max-width:900px){.hin::before{background:linear-gradient(0deg,rgba(6,18,38,.88) 0%,rgba(6,18,38,.66) 30%,rgba(6,18,38,0) 58%)}}
+.hero.k.kt:not(.kl) .hin::before{opacity:1}
+.hero.k.kt:not(.kl) .hin{text-shadow:0 2px 18px rgba(6,18,38,.6)}
 .hero.k.ke .hshade{opacity:1}
 .hero.k.kl{color:var(--navy)}
 .hero.k.kl .btn{background:var(--navy);color:#fff}
@@ -455,16 +459,16 @@ footer .nbi{margin-top:5px}
 (function(){
 var d=document,mm=window.matchMedia,calm=mm&&mm('(prefers-reduced-motion:reduce)').matches,small=mm&&mm('(max-width:900px)').matches;
 
-/* 첫 화면 열쇠 영상: 한 번 재생하고 마지막 밝은 장면에서 멈춘 뒤 글자가 뜬다. 영상이 없으면 남색 화면 그대로.
+/* 첫 화면 열쇠 영상: 한 번 재생한다. 글자는 2.4초쯤 먼저 뜨고(12/31 대표 OK), 마지막 밝은 장면에서 남색 글자로 바뀐다. 영상이 없으면 남색 화면 그대로.
    media/hero-talent.mp4 가 올라와 있으면 문이 열린 뒤 이어서 나온다. */
 (function(){var h=d.getElementById('top'),v=h.querySelector('.hv'),v2=h.querySelector('.hv2');if(calm)return;
  var timer,ok2=false,dead=false;
- function plain(){if(dead)return;dead=true;clearTimeout(timer);h.classList.remove('k','kl','ke');v.classList.remove('on');v.ontimeupdate=v.onended=v.onerror=null}
- function end(){h.classList.add('kl','ke');if(ok2){v2.classList.add('on');var p=v2.play();if(p&&p.catch)p.catch(function(){})}}
+ function plain(){if(dead)return;dead=true;clearTimeout(timer);h.classList.remove('k','kl','ke','kt');v.classList.remove('on');v.ontimeupdate=v.onended=v.onerror=null}
+ function end(){h.classList.add('kl','ke','kt');if(ok2){v2.classList.add('on');var p=v2.play();if(p&&p.catch)p.catch(function(){})}}
  h.classList.add('k');
  v.onplaying=function(){v.classList.add('on');if(!v2.src){v2.preload='auto';v2.src=small?'media/hero-talent-m.mp4':'media/hero-talent.mp4'}};
  v.onerror=plain;
- v.ontimeupdate=function(){var du=v.duration||10,t=v.currentTime;if(t>0)clearTimeout(timer);if(t>=du-1.6)h.classList.add('kl');if(t>=du-1)h.classList.add('ke')};
+ v.ontimeupdate=function(){var du=v.duration||10,t=v.currentTime;if(t>0)clearTimeout(timer);if(t>=2.4)h.classList.add('kt');if(t>=du-1.6)h.classList.add('kl');if(t>=du-1)h.classList.add('ke')};
  v.onended=end;
  v.src=small?'media/hero-key-m.mp4':'media/hero-key.mp4';
  var p=v.play();if(p&&p.catch)p.catch(plain);
